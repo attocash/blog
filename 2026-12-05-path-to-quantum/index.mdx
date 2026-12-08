@@ -1,0 +1,84 @@
+---
+slug: path-to-quantum
+title: "Atto made room for post-quantum signatures"
+description: "Atto left room for post-quantum signatures from day one and built around one shared core. What switching still costs, and why we plan to go second."
+authors: [rotilho]
+image: ./image-social.jpg
+---
+
+import IdealImage from "@theme/IdealImage";
+
+<IdealImage
+  img={require('./image.jpg')}
+  alt="An engineer at a desk using calipers to measure an oversized blue chip beside a circuit board with a smaller empty socket, with a network of nodes behind them."
+/>
+<br />
+<br />
+
+Quantum computing is back at the top of crypto's worry list, and in the beginning it was a long-running paranoia of mine as well. A few projects are racing to claim they are already safe, while larger networks are staring down years of coordination across independent clients, wallets, and smart contracts.
+
+Like almost every internet service and crypto network, Atto relies on today's standard cryptography, using Ed25519 for payments and votes. In theory, a powerful enough future quantum computer could break those signing schemes and forge signatures, so the whole industry will eventually have to switch. The open question is when.
+
+No existing quantum computer is close to breaking these schemes, yet much of crypto has started reacting as if the deadline were already here.
+
+For Atto, there is no reason to rush. Switching will still be a big job, though it should be much smaller than it is for most networks. From day one, Atto designed its format for multiple signing methods and built its tools around one shared core on mainstream platforms.
+
+That lets us prepare carefully while keeping most of our effort on making digital cash work for more people.
+
+<!-- truncate -->
+
+## One byte and one shared core
+
+Atto set aside one byte in its addresses and protocol messages to identify which signing method is in use. Give a new post-quantum scheme its own number, and old and new formats can live side by side on the same network instead of forcing everyone to switch at once.
+
+The node, wallets, explorer, CLI, and AI integrations all build on [Atto Commons](/build/commons), which sits on established cryptography libraries and platform APIs across the JVM, JavaScript, and WebAssembly. That means we do not have to write post-quantum math from scratch. Once vetted libraries are available on those platforms, we can update the protocol rules in one place instead of rewriting them for every tool.
+
+![Atto Commons at the center surrounded by Node, Wallet Server, External Signer, Work Server, Web Wallet, Website, Atto MCP, Marketplace MCP, Atto CLI, and n8n.](./atto-commons-ecosystem.svg)
+
+Each app still has to test and release its update. Services that wrote their own signing code face a separate migration.
+
+## Where the extra bytes go
+
+Even on a network built for multiple signing methods, post-quantum keys and signatures are much larger than Ed25519. Today, an Atto address carries its 32-byte public key directly, which nodes use to check the signature on a payment. Many post-quantum public keys are well over a kilobyte. Putting one straight into an address would make it roughly 30 times longer, turning a 68-character address into more than 2,000 characters to copy, share, or scan.
+
+Instead, Atto could use a 32-byte fingerprint of the public key, called a hash, as the account ID. A new account could still receive payments using just that fingerprint, then reveal its full public key once in its first transaction when it claims those funds.
+
+Nodes would check that the full key matches the fingerprint and store it for future verification. Addresses stay the same length, and later blocks and votes can point to the same small ID.
+
+One catch: representatives, the voting nodes that confirm payments, often vote without holding a balance or opening an account of their own. They would still need to publish their full key once, so nodes can look it up when verifying votes instead of reading the key straight off each vote.
+
+Signatures are the part a fingerprint cannot shrink. Each one has to travel in full on every payment and on every vote from the representatives that confirm it, and a single payment draws many of those votes.
+
+Swap today's 64-byte Ed25519 signature for the 2,420-byte signature in [ML-DSA-44](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf), a post-quantum standard NIST finalized in 2024, and a signed vote jumps from 140 bytes to 2,496 before network framing. That is about 18 times today's size with the compact ID, or 27 times if each vote carries the full public key.
+
+Even with votes that much larger, running an Atto node should stay inexpensive because the protocol is so lean. The main constraint is speed: heavier votes still add bandwidth, storage, and verification work, and they have to cross the network fast enough to keep typical confirmations under a second.
+
+Other post-quantum options trade signature size against how long the underlying math has been tested. ML-DSA and Falcon are lattice-based, built on math problems involving grids of points across many dimensions. A Falcon-512 signature is under a kilobyte, roughly a quarter the size of ML-DSA-44's, though its standard is still in development. Hash-based designs rely only on fingerprint functions with decades of study behind them, at the cost of much more space: an [SLH-DSA-128s](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf) signature takes nearly eight kilobytes.
+
+That is before dealing with fixed network message limits, old exchange deposit addresses, and the wallet that someone restores from a backup they made years ago.
+
+## Why go second?
+
+Encryption has a deadline that payments do not. Someone can record encrypted traffic today and decrypt it years later if quantum computers become powerful enough, which is why encryption upgrades matter now.
+
+Atto payments are already public, so there is nothing secret to capture now and expose later. The quantum risk for Atto begins only when someone can break Ed25519 in practice and forge a new spend or vote.
+
+Then there is the rumor that follows quantum news close behind: that the proposed replacements may not be safe either. That worry mixes real past breaks with early research scares.
+
+Some earlier candidates from NIST's selection process really did fall, and without a quantum computer. In 2022, researchers using ordinary computers broke [SIKE](https://eprint.iacr.org/2022/975), a method for two parties to agree on a shared secret, and cracked a version of [Rainbow](https://eprint.iacr.org/2022/214), a signature scheme, over a weekend on a laptop.
+
+Other alarms did not hold up. In 2024, Yilei Chen reported a quantum algorithm against some lattice problems, then [withdrew the claim](https://eprint.iacr.org/2024/555) after researchers found an error.
+
+More recently, in November 2026, [Anthropic published a theoretical quantum algorithm](https://github.com/anthropics/formal-math/tree/main/lattices) for some lattice problems, and doubt came back. The [Cryptography Incident Review Group](https://cirg.org/statements/1/) found that running it against today's ML-DSA settings would take far more computation than earlier attacks, so it does not beat them. Nobody has shown a practical break against Falcon at its proposed settings either, though researchers are still arguing over its long-term implications on the [NIST forum](https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/lqP1B620Eus).
+
+Without an immediate decryption deadline, going first means shipping the least mature libraries into people's wallets. If the choice ages badly, who wants to tell everyone to move their money a second time?
+
+Larger networks can fund research that tests the math and harden libraries for ordinary phones and servers. They can also work out ways to combine signatures so votes take less space. Atto can build on what they learn.
+
+## What comes first
+
+Atto is not in a position to be a fast mover on post-quantum cryptography. Right now, our main work is making Atto easier to use and accept while getting more independent operators onto the network.
+
+Because the protocol was prepared for new signing methods long ago, switching should be easier for Atto than for most other networks. Easier still does not mean easy. We are watching standards and mainstream libraries closely, and we are ready to act as soon as clear consensus forms on the right scheme. Before anything goes live, we plan to have the change reviewed independently.
+
+Nothing changes for ATTO holders today. Keep using your wallet as usual, and ignore anyone telling you to move your funds for a quantum upgrade.

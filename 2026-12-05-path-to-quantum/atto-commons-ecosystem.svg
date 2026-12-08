@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="604" viewBox="0 0 720 604" role="img" aria-labelledby="title desc">
+  <title id="title">Atto Commons ecosystem architecture</title>
+  <desc id="desc">Atto Commons sits at the center as the shared multiplatform core (JVM, JS, Wasm) for keys, blocks, and signing, surrounded by Node, Wallet Server, External Signer, Work Server, Web Wallet, Website, Atto MCP, Marketplace MCP, Atto CLI, and n8n.</desc>
+  <defs>
+    <radialGradient id="hub-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffb15b" stop-opacity="0.18"/>
+      <stop offset="55%" stop-color="#ffb15b" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#ffb15b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="1" y="1" width="718" height="602" rx="12" fill="#11130f" stroke="#f2f1eb" stroke-opacity="0.14" stroke-width="1"/>
+
+  <circle cx="360" cy="280" r="176" fill="url(#hub-glow)"/>
+  <ellipse cx="360" cy="280" rx="262" ry="222" fill="none" stroke="#f2f1eb" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="4 6"/>
+  <circle cx="360" cy="280" r="154" fill="none" stroke="#ffb15b" stroke-opacity="0.18" stroke-width="1"/>
+  <circle cx="360" cy="280" r="112" fill="none" stroke="#ffb15b" stroke-opacity="0.30" stroke-width="1"/>
+  <g stroke="#ffb15b" stroke-width="1">
+    <line x1="465.00" y1="280.00" x2="472.00" y2="280.00" stroke-opacity="0.52"/>
+    <line x1="467.08" y1="294.10" x2="471.04" y2="294.62" stroke-opacity="0.26"/>
+    <line x1="464.32" y1="307.95" x2="468.18" y2="308.99" stroke-opacity="0.26"/>
+    <line x1="459.78" y1="321.33" x2="463.47" y2="322.86" stroke-opacity="0.26"/>
+    <line x1="450.93" y1="332.50" x2="456.99" y2="336.00" stroke-opacity="0.52"/>
+    <line x1="445.68" y1="345.75" x2="448.86" y2="348.18" stroke-opacity="0.26"/>
+    <line x1="436.37" y1="356.37" x2="439.20" y2="359.20" stroke-opacity="0.26"/>
+    <line x1="425.75" y1="365.68" x2="428.18" y2="368.86" stroke-opacity="0.26"/>
+    <line x1="412.50" y1="370.93" x2="416.00" y2="376.99" stroke-opacity="0.52"/>
+    <line x1="401.33" y1="379.78" x2="402.86" y2="383.47" stroke-opacity="0.26"/>
+    <line x1="387.95" y1="384.32" x2="388.99" y2="388.18" stroke-opacity="0.26"/>
+    <line x1="374.10" y1="387.08" x2="374.62" y2="391.04" stroke-opacity="0.26"/>
+    <line x1="360.00" y1="385.00" x2="360.00" y2="392.00" stroke-opacity="0.52"/>
+    <line x1="345.90" y1="387.08" x2="345.38" y2="391.04" stroke-opacity="0.26"/>
+    <line x1="332.05" y1="384.32" x2="331.01" y2="388.18" stroke-opacity="0.26"/>
+    <line x1="318.67" y1="379.78" x2="317.14" y2="383.47" stroke-opacity="0.26"/>
+    <line x1="307.50" y1="370.93" x2="304.00" y2="376.99" stroke-opacity="0.52"/>
+    <line x1="294.25" y1="365.68" x2="291.82" y2="368.86" stroke-opacity="0.26"/>
+    <line x1="283.63" y1="356.37" x2="280.80" y2="359.20" stroke-opacity="0.26"/>
+    <line x1="274.32" y1="345.75" x2="271.14" y2="348.18" stroke-opacity="0.26"/>
+    <line x1="269.07" y1="332.50" x2="263.01" y2="336.00" stroke-opacity="0.52"/>
+    <line x1="260.22" y1="321.33" x2="256.53" y2="322.86" stroke-opacity="0.26"/>
+    <line x1="255.68" y1="307.95" x2="251.82" y2="308.99" stroke-opacity="0.26"/>
+    <line x1="252.92" y1="294.10" x2="248.96" y2="294.62" stroke-opacity="0.26"/>
+    <line x1="255.00" y1="280.00" x2="248.00" y2="280.00" stroke-opacity="0.52"/>
+    <line x1="252.92" y1="265.90" x2="248.96" y2="265.38" stroke-opacity="0.26"/>
+    <line x1="255.68" y1="252.05" x2="251.82" y2="251.01" stroke-opacity="0.26"/>
+    <line x1="260.22" y1="238.67" x2="256.53" y2="237.14" stroke-opacity="0.26"/>
+    <line x1="269.07" y1="227.50" x2="263.01" y2="224.00" stroke-opacity="0.52"/>
+    <line x1="274.32" y1="214.25" x2="271.14" y2="211.82" stroke-opacity="0.26"/>
+    <line x1="283.63" y1="203.63" x2="280.80" y2="200.80" stroke-opacity="0.26"/>
+    <line x1="294.25" y1="194.32" x2="291.82" y2="191.14" stroke-opacity="0.26"/>
+    <line x1="307.50" y1="189.07" x2="304.00" y2="183.01" stroke-opacity="0.52"/>
+    <line x1="318.67" y1="180.22" x2="317.14" y2="176.53" stroke-opacity="0.26"/>
+    <line x1="332.05" y1="175.68" x2="331.01" y2="171.82" stroke-opacity="0.26"/>
+    <line x1="345.90" y1="172.92" x2="345.38" y2="168.96" stroke-opacity="0.26"/>
+    <line x1="360.00" y1="175.00" x2="360.00" y2="168.00" stroke-opacity="0.52"/>
+    <line x1="374.10" y1="172.92" x2="374.62" y2="168.96" stroke-opacity="0.26"/>
+    <line x1="387.95" y1="175.68" x2="388.99" y2="171.82" stroke-opacity="0.26"/>
+    <line x1="401.33" y1="180.22" x2="402.86" y2="176.53" stroke-opacity="0.26"/>
+    <line x1="412.50" y1="189.07" x2="416.00" y2="183.01" stroke-opacity="0.52"/>
+    <line x1="425.75" y1="194.32" x2="428.18" y2="191.14" stroke-opacity="0.26"/>
+    <line x1="436.37" y1="203.63" x2="439.20" y2="200.80" stroke-opacity="0.26"/>
+    <line x1="445.68" y1="214.25" x2="448.86" y2="211.82" stroke-opacity="0.26"/>
+    <line x1="450.93" y1="227.50" x2="456.99" y2="224.00" stroke-opacity="0.52"/>
+    <line x1="459.78" y1="238.67" x2="463.47" y2="237.14" stroke-opacity="0.26"/>
+    <line x1="464.32" y1="252.05" x2="468.18" y2="251.01" stroke-opacity="0.26"/>
+    <line x1="467.08" y1="265.90" x2="471.04" y2="265.38" stroke-opacity="0.26"/>
+  </g>
+
+  <g>
+    <line x1="360.00" y1="196.00" x2="360.00" y2="72.00" stroke="#8fbcea" stroke-opacity="0.55" stroke-width="1.35"/>
+    <circle cx="360.00" cy="196.00" r="2.6" fill="#8fbcea" fill-opacity="0.9"/>
+    <circle cx="360.00" cy="72.00" r="2.6" fill="#8fbcea" fill-opacity="0.9"/>
+    <line x1="293.46" y1="228.73" x2="165.34" y2="130.00" stroke="#8fbcea" stroke-opacity="0.55" stroke-width="1.35"/>
+    <circle cx="293.46" cy="228.73" r="2.6" fill="#8fbcea" fill-opacity="0.9"/>
+    <circle cx="165.34" cy="130.00" r="2.6" fill="#8fbcea" fill-opacity="0.9"/>
+    <line x1="278.12" y1="261.27" x2="172.00" y2="236.99" stroke="#8fbcea" stroke-opacity="0.55" stroke-width="1.35"/>
+    <circle cx="278.12" cy="261.27" r="2.6" fill="#8fbcea" fill-opacity="0.9"/>
+    <circle cx="172.00" cy="236.99" r="2.6" fill="#8fbcea" fill-opacity="0.9"/>
+    <line x1="278.12" y1="298.73" x2="172.00" y2="323.01" stroke="#8fbcea" stroke-opacity="0.55" stroke-width="1.35"/>
+    <circle cx="278.12" cy="298.73" r="2.6" fill="#8fbcea" fill-opacity="0.9"/>
+    <circle cx="172.00" cy="323.01" r="2.6" fill="#8fbcea" fill-opacity="0.9"/>
+    <line x1="293.46" y1="331.27" x2="165.34" y2="430.00" stroke="#ffb15b" stroke-opacity="0.55" stroke-width="1.35"/>
+    <circle cx="293.46" cy="331.27" r="2.6" fill="#ffb15b" fill-opacity="0.9"/>
+    <circle cx="165.34" cy="430.00" r="2.6" fill="#ffb15b" fill-opacity="0.9"/>
+    <line x1="360.00" y1="364.00" x2="360.00" y2="488.00" stroke="#ffb15b" stroke-opacity="0.55" stroke-width="1.35"/>
+    <circle cx="360.00" cy="364.00" r="2.6" fill="#ffb15b" fill-opacity="0.9"/>
+    <circle cx="360.00" cy="488.00" r="2.6" fill="#ffb15b" fill-opacity="0.9"/>
+    <line x1="426.54" y1="228.73" x2="554.66" y2="130.00" stroke="#8bd6a3" stroke-opacity="0.55" stroke-width="1.35"/>
+    <circle cx="426.54" cy="228.73" r="2.6" fill="#8bd6a3" fill-opacity="0.9"/>
+    <circle cx="554.66" cy="130.00" r="2.6" fill="#8bd6a3" fill-opacity="0.9"/>
+    <line x1="441.88" y1="261.27" x2="548.00" y2="236.99" stroke="#8bd6a3" stroke-opacity="0.55" stroke-width="1.35"/>
+    <circle cx="441.88" cy="261.27" r="2.6" fill="#8bd6a3" fill-opacity="0.9"/>
+    <circle cx="548.00" cy="236.99" r="2.6" fill="#8bd6a3" fill-opacity="0.9"/>
+    <line x1="441.88" y1="298.73" x2="548.00" y2="323.01" stroke="#8bd6a3" stroke-opacity="0.55" stroke-width="1.35"/>
+    <circle cx="441.88" cy="298.73" r="2.6" fill="#8bd6a3" fill-opacity="0.9"/>
+    <circle cx="548.00" cy="323.01" r="2.6" fill="#8bd6a3" fill-opacity="0.9"/>
+    <line x1="426.54" y1="331.27" x2="554.66" y2="430.00" stroke="#8bd6a3" stroke-opacity="0.55" stroke-width="1.35"/>
+    <circle cx="426.54" cy="331.27" r="2.6" fill="#8bd6a3" fill-opacity="0.9"/>
+    <circle cx="554.66" cy="430.00" r="2.6" fill="#8bd6a3" fill-opacity="0.9"/>
+  </g>
+
+  <g>
+    <circle cx="360" cy="280" r="84" fill="#ffb15b" fill-opacity="0.07" stroke="#ffb15b" stroke-opacity="0.45" stroke-width="1.25"/>
+    <circle cx="360" cy="280" r="74" fill="#14160f" stroke="#ffb15b" stroke-width="2"/>
+    <text x="360" y="251" text-anchor="middle" font-family="Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="600" letter-spacing="1.5" fill="#ffb15b">SHARED CORE</text>
+    <text x="360" y="275" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16.5" font-weight="700" fill="#f2f1eb">Atto Commons</text>
+    <text x="360" y="296" text-anchor="middle" font-family="Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#b0b6a3">JVM · JS · Wasm</text>
+    <text x="360" y="315" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" fill="#b0b6a3">Keys · Blocks · Signing</text>
+  </g>
+
+  <g>
+    <g>
+      <rect x="277" y="16" width="166" height="56" rx="10" fill="#181b14" stroke="#f2f1eb" stroke-opacity="0.16" stroke-width="1.25"/>
+      <circle cx="292" cy="37" r="3.75" fill="#8fbcea"/>
+      <text x="303" y="41" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#f2f1eb">Node</text>
+      <text x="303" y="58" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#b0b6a3">Voter &amp; historical</text>
+    </g>
+    <g>
+      <rect x="46" y="74" width="166" height="56" rx="10" fill="#181b14" stroke="#f2f1eb" stroke-opacity="0.16" stroke-width="1.25"/>
+      <circle cx="61" cy="95" r="3.75" fill="#8fbcea"/>
+      <text x="72" y="99" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#f2f1eb">Wallet Server</text>
+      <text x="72" y="116" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#b0b6a3">Self-hosted REST API</text>
+    </g>
+    <g>
+      <rect x="6" y="190" width="166" height="56" rx="10" fill="#181b14" stroke="#f2f1eb" stroke-opacity="0.16" stroke-width="1.25"/>
+      <circle cx="21" cy="211" r="3.75" fill="#8fbcea"/>
+      <text x="32" y="215" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#f2f1eb">External Signer</text>
+      <text x="32" y="232" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#b0b6a3">KMS vote signing</text>
+    </g>
+    <g>
+      <rect x="6" y="314" width="166" height="56" rx="10" fill="#181b14" stroke="#f2f1eb" stroke-opacity="0.16" stroke-width="1.25"/>
+      <circle cx="21" cy="335" r="3.75" fill="#8fbcea"/>
+      <text x="32" y="339" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#f2f1eb">Work Server</text>
+      <text x="32" y="356" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#b0b6a3">CPU &amp; GPU work</text>
+    </g>
+    <g>
+      <rect x="46" y="430" width="166" height="56" rx="10" fill="#181b14" stroke="#f2f1eb" stroke-opacity="0.16" stroke-width="1.25"/>
+      <circle cx="61" cy="451" r="3.75" fill="#ffb15b"/>
+      <text x="72" y="455" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#f2f1eb">Web Wallet</text>
+      <text x="72" y="472" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#b0b6a3">Desktop &amp; mobile</text>
+    </g>
+    <g>
+      <rect x="277" y="488" width="166" height="56" rx="10" fill="#181b14" stroke="#f2f1eb" stroke-opacity="0.16" stroke-width="1.25"/>
+      <circle cx="292" cy="509" r="3.75" fill="#ffb15b"/>
+      <text x="303" y="513" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#f2f1eb">Website</text>
+      <text x="303" y="530" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#b0b6a3">Explorer · faucet · tools</text>
+    </g>
+    <g>
+      <rect x="508" y="74" width="166" height="56" rx="10" fill="#181b14" stroke="#f2f1eb" stroke-opacity="0.16" stroke-width="1.25"/>
+      <circle cx="523" cy="95" r="3.75" fill="#8bd6a3"/>
+      <text x="534" y="99" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#f2f1eb">Atto MCP</text>
+      <text x="534" y="116" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#b0b6a3">AI agent wallet</text>
+    </g>
+    <g>
+      <rect x="548" y="190" width="166" height="56" rx="10" fill="#181b14" stroke="#f2f1eb" stroke-opacity="0.16" stroke-width="1.25"/>
+      <circle cx="563" cy="211" r="3.75" fill="#8bd6a3"/>
+      <text x="574" y="215" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#f2f1eb">Marketplace MCP</text>
+      <text x="574" y="232" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#b0b6a3">Agent task client</text>
+    </g>
+    <g>
+      <rect x="548" y="314" width="166" height="56" rx="10" fill="#181b14" stroke="#f2f1eb" stroke-opacity="0.16" stroke-width="1.25"/>
+      <circle cx="563" cy="335" r="3.75" fill="#8bd6a3"/>
+      <text x="574" y="339" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#f2f1eb">Atto CLI</text>
+      <text x="574" y="356" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#b0b6a3">Terminal &amp; scripts</text>
+    </g>
+    <g>
+      <rect x="508" y="430" width="166" height="56" rx="10" fill="#181b14" stroke="#f2f1eb" stroke-opacity="0.16" stroke-width="1.25"/>
+      <circle cx="523" cy="451" r="3.75" fill="#8bd6a3"/>
+      <text x="534" y="455" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#f2f1eb">n8n</text>
+      <text x="534" y="472" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#b0b6a3">Workflow automation</text>
+    </g>
+  </g>
+
+  <line x1="24" y1="558" x2="696" y2="558" stroke="#f2f1eb" stroke-opacity="0.10" stroke-width="1"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#b0b6a3">
+    <circle cx="168" cy="578" r="4" fill="#8fbcea"/>
+    <text x="179" y="582">Network &amp; services</text>
+    <circle cx="324" cy="578" r="4" fill="#ffb15b"/>
+    <text x="335" y="582">User apps</text>
+    <circle cx="430" cy="578" r="4" fill="#8bd6a3"/>
+    <text x="441" y="582">Agents &amp; automation</text>
+  </g>
+</svg>
