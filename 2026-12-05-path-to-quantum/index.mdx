@@ -1,7 +1,7 @@
 ---
 slug: path-to-quantum
 title: "Atto made room for post-quantum signatures"
-description: "Atto left room for post-quantum signatures from day one and built around one shared core. What switching still costs, and why we plan to go second."
+description: "Atto designed its blocks to be multi-algorithm from the start and built around one shared core. What switching still costs, and why we plan to go second."
 authors: [rotilho]
 image: ./image-social.jpg
 ---
@@ -21,15 +21,17 @@ Like almost every internet service and crypto network, Atto relies on today's st
 
 No existing quantum computer is close to breaking these schemes, yet much of crypto has started reacting as if the deadline were already here.
 
-For Atto, there is no reason to rush. Switching will still be a big job, though it should be much smaller than it is for most networks. From day one, Atto designed its format for multiple signing methods and built its tools around one shared core on mainstream platforms.
+For Atto, there is no reason to rush. Switching will still be a big job, though it should be much smaller than it is for most networks. From day one, Atto's blocks were designed to be multi-algorithm, and its tools were built around one shared core on mainstream platforms.
 
 That lets us prepare carefully while keeping most of our effort on making digital cash work for more people.
 
 <!-- truncate -->
 
-## One byte and one shared core
+## Multi-algorithm blocks and one shared core
 
-Atto set aside one byte in its addresses and protocol messages to identify which signing method is in use. Give a new post-quantum scheme its own number, and old and new formats can live side by side on the same network instead of forcing everyone to switch at once.
+Atto's [block format](/docs/integration/advanced/protocol-offline-signing-reference) was designed to be multi-algorithm from the start, rather than locking Ed25519 into the ledger forever. Every block tags the algorithm of the account publishing it, along with the algorithm of whatever it references: the recipient of a payment, the incoming send being claimed, or the voting representative an account delegates to. Addresses and votes carry the same label.
+
+Today only one algorithm is active: `V1`, which uses Ed25519 signing. When Atto adds a post-quantum scheme alongside it, old and new accounts can live side by side on the same network, sending payments, delegating, and confirming blocks across schemes instead of forcing everyone to switch on the same day.
 
 The node, wallets, explorer, CLI, and AI integrations all build on [Atto Commons](/build/commons), which sits on established cryptography libraries and platform APIs across the JVM, JavaScript, and WebAssembly. That means we do not have to write post-quantum math from scratch. Once vetted libraries are available on those platforms, we can update the protocol rules in one place instead of rewriting them for every tool.
 
@@ -37,9 +39,9 @@ The node, wallets, explorer, CLI, and AI integrations all build on [Atto Commons
 
 Each app still has to test and release its update. Services that wrote their own signing code face a separate migration.
 
-## Where the extra bytes go
+## The size cost does not disappear
 
-Even on a network built for multiple signing methods, post-quantum keys and signatures are much larger than Ed25519. Today, an Atto address carries its 32-byte public key directly, which nodes use to check the signature on a payment. Many post-quantum public keys are well over a kilobyte. Putting one straight into an address would make it roughly 30 times longer, turning a 68-character address into more than 2,000 characters to copy, share, or scan.
+Even with multi-algorithm blocks, post-quantum keys and signatures are much larger than Ed25519. Today, an Atto address carries its 32-byte public key directly, which nodes use to check the signature on a payment. Many post-quantum public keys are well over a kilobyte. Putting one straight into an address would make it roughly 30 times longer, turning a 68-character address into more than 2,000 characters to copy, share, or scan.
 
 Instead, Atto could use a 32-byte fingerprint of the public key, called a hash, as the account ID. A new account could still receive payments using just that fingerprint, then reveal its full public key once in its first transaction when it claims those funds.
 
@@ -79,6 +81,6 @@ Larger networks can fund research that tests the math and harden libraries for o
 
 Atto is not in a position to be a fast mover on post-quantum cryptography. Right now, our main work is making Atto easier to use and accept while getting more independent operators onto the network.
 
-Because the protocol was prepared for new signing methods long ago, switching should be easier for Atto than for most other networks. Easier still does not mean easy. We are watching standards and mainstream libraries closely, and we are ready to act as soon as clear consensus forms on the right scheme. Before anything goes live, we plan to have the change reviewed independently.
+Because Atto's block design already accounts for multiple algorithms, switching should be easier than it is for most other networks. Easier still does not mean easy. We are watching standards and mainstream libraries closely, and we are ready to act as soon as clear consensus forms on the right scheme. Before anything goes live, we plan to have the change reviewed independently.
 
 Nothing changes for ATTO holders today. Keep using your wallet as usual, and ignore anyone telling you to move your funds for a quantum upgrade.
