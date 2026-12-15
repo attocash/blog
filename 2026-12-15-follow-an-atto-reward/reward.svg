@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="428" viewBox="0 0 1000 428" role="img" aria-labelledby="heading summary">
+  <title id="heading">Two references in the reward credit</title>
+  <desc id="summary">The RECEIVE at height 2 references the sender’s 40,000 ATTO transfer by sendHash. Its previous field references the same recipient’s opening balance of 1,000 ATTO. The resulting balance is 41,000 ATTO.</desc>
+  <rect width="1000" height="428" rx="18" fill="#f3f5f8"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g fill="#132841">
+      <rect x="34" y="71" width="337" height="286" rx="16"/>
+      <text x="64" y="116" fill="#9ef2d4" font-size="18" font-weight="bold" letter-spacing="1.6">MY ACCOUNT · HEIGHT 2</text>
+      <text x="64" y="161" fill="#ffffff" font-size="36" font-weight="bold">RECEIVE</text>
+      <text x="64" y="197" fill="#c6d6e8" font-family="monospace" font-size="23">B1843F81…</text>
+      <path d="M64 224H340" stroke="#516477"/>
+      <text x="64" y="263" fill="#c6d6e8" font-size="21">Balance after credit</text>
+      <text x="64" y="314" fill="#ffffff" font-weight="bold" font-size="37">41,000 ATTO</text>
+    </g>
+    <g fill="#132841">
+      <rect x="615" y="24" width="350" height="177" rx="14" fill="#ffffff" stroke="#d3dae2" stroke-width="2"/>
+      <text x="643" y="64" font-size="18" fill="#067151" font-weight="bold" letter-spacing="1.6">REWARD SENDER</text>
+      <text x="643" y="111" font-size="28" font-weight="bold">SEND</text>
+      <text x="756" y="109" font-family="monospace" fill="#50637b" font-size="23">252CA0BB…</text>
+      <text x="643" y="161" font-size="27">40,000 ATTO sent</text>
+      <rect x="615" y="227" width="350" height="177" rx="14" fill="#ffffff" stroke="#d3dae2" stroke-width="2"/>
+      <text x="643" y="267" font-size="18" fill="#3155a9" font-weight="bold" letter-spacing="1.6">MY ACCOUNT · HEIGHT 1</text>
+      <text x="643" y="314" font-size="28" font-weight="bold">OPEN</text>
+      <text x="756" y="312" font-family="monospace" fill="#50637b" font-size="23">B0AB2176…</text>
+      <text x="643" y="364" font-size="27">1,000 ATTO balance</text>
+    </g>
+    <g stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M371 156 H599 M586 145l13 11-13 11" stroke="#067151"/>
+      <path d="M371 305 H599 M586 294l13 11-13 11" stroke="#3155a9"/>
+    </g>
+    <g font-family="monospace" text-anchor="middle" font-size="25" font-weight="bold">
+      <text x="485" y="133" fill="#067151">sendHash</text>
+      <text x="485" y="282" fill="#3155a9">previous</text>
+    </g>
+  </g>
+</svg>
